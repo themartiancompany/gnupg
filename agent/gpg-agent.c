@@ -1399,9 +1399,6 @@ main (int argc, char **argv)
       agent_exit (0);
     }
 
-  if (is_supervised && !opt.quiet)
-    log_info(_("WARNING: \"%s\" is a deprecated option\n"), "--supervised");
-
   if (is_supervised)
     ;
   else if (!opt.extra_socket)
