@@ -1377,9 +1377,6 @@ main (int argc, char **argv)
     {
       struct stat statbuf;
 
-      if (!opt.quiet)
-        log_info(_("WARNING: \"%s\" is a deprecated option\n"), "--supervised");
-
       is_supervised = 1;
 
       /* In supervised mode, we expect file descriptor 3 to be an
