@@ -275,6 +275,12 @@ use_aead (pk_list_t pk_list, int algo)
         }
       return AEAD_ALGO_OCB;
     }
+  else
+    {
+    /* Ignore AEAD: OCB key preference unless --force-ocb is set. It is
+     * a LibrePGP feature.  */
+      return 0;
+    }
 
   /* AEAD does only work with 128 bit cipher blocklength.  */
   if (!can_use)
