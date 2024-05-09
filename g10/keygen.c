@@ -539,6 +539,10 @@ keygen_set_std_prefs (const char *string,int personal)
 	xfree (prefstringbuf);
       }
 
+    /* Do not set AEAD: OCB on newly generated key, it is a LibrePGP
+     * feature.  */
+    ocb = 0;
+
     if(!rc)
       {
 	if(personal)
