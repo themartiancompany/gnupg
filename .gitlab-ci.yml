@@ -1,0 +1,15 @@
+image: debian:testing
+
+build:
+  stage: build
+  script:
+    - freepg-tools/install-gnupg-deps.sh
+    - freepg-tools/make-gnupg.sh
+    - freepg-tools/make-gnupg-artifacts.sh
+  cache:
+    paths:
+      - .deps
+  artifacts:
+    paths:
+      - .public
+  variables:
