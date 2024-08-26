@@ -1,4 +1,4 @@
-From fd83fa57c015ccecb4900434591740e37cf0da7e Mon Sep 17 00:00:00 2001
+From f446e73a7b7e4eaabe88e6407d68be67e4ce9fc9 Mon Sep 17 00:00:00 2001
 From: Hooty McOwlface <21995603-bmcb@users.noreply.gitlab.com>
 Date: Sat, 24 Aug 2024 18:58:44 +0200
 Subject: [PATCH] Add gitlab build toolchain
@@ -6,9 +6,9 @@ Subject: [PATCH] Add gitlab build toolchain
 ---
  .gitlab-ci.yml                       |  15 ++
  freepg-tools/install-gnupg-deps.sh   | 214 +++++++++++++++++++++++++++
- freepg-tools/make-gnupg-artifacts.sh |  52 +++++++
+ freepg-tools/make-gnupg-artifacts.sh |  55 +++++++
  freepg-tools/make-gnupg.sh           |  59 ++++++++
- 4 files changed, 340 insertions(+)
+ 4 files changed, 343 insertions(+)
  create mode 100644 .gitlab-ci.yml
  create mode 100755 freepg-tools/install-gnupg-deps.sh
  create mode 100755 freepg-tools/make-gnupg-artifacts.sh
@@ -257,10 +257,10 @@ index 000000000..084bd82cc
 +exit 0
 diff --git a/freepg-tools/make-gnupg-artifacts.sh b/freepg-tools/make-gnupg-artifacts.sh
 new file mode 100755
-index 000000000..e26fee36f
+index 000000000..75234db9f
 --- /dev/null
 +++ b/freepg-tools/make-gnupg-artifacts.sh
-@@ -0,0 +1,52 @@
+@@ -0,0 +1,55 @@
 +#!/usr/bin/env bash
 +# =============================================================================
 +# Title:                    make-gnupg-artifacts.sh
@@ -296,9 +296,12 @@ index 000000000..e26fee36f
 +# Export environment variable to keep all build processes using bash shell
 +typeset -x CONFIG_SHELL=$(command -v bash)
 +
-+# Determine GnuPG version from the VERSION file (populated by the build process)
-+GNUPG_VER=$(<VERSION)
-+if [[ -z $GNUPG_VER ]]; then
++# Determine GnuPG version from the latest git tag
++GNUPG_VER=$(git describe || true)
++if [[ $GNUPG_VER ]]; then
++  GNUPG_VER=${GNUPG_VER#*-}
++  GNUPG_VER=${GNUPG_VER%%-*}
++else
 +  GNUPG_VER=unknown
 +fi
 +
