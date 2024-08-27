@@ -13,7 +13,7 @@ Upstream branch         | Patched branch
 `STABLE-BRANCH-2-2`     | `STABLE-BRANCH-2-2-freepg`
 
 All other branches, including the default branch `main`, are used to maintain the FreePG patchset.
-The original sources of the patches are kept in the `patches-*` subdirectories of this directory.
+The original sources of the patches are kept in the `*-freepg` subdirectories of this directory.
 
 Patches sourced from:
 
