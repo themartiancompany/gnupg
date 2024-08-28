@@ -1,0 +1,47 @@
+# Differences between FreePG and upstream GnuPG
+
+## Support incremental TPK updates
+
+It is desirable to be able to distribute updates to TPKs without transferring a full TPK.
+For example, a privacy-preserving keyserver may wish to distribute revoked keys without any User IDs attached.
+These User IDs are not necessary to validate the revocation, however a strict reading of RFC4880 requires the User ID to be present.
+RFC9580 has loosened this requirement, but upstream GnuPG has declined to implement this change.
+Similarly, subkey binding signatures are not required to validate a subkey revocation.
+
+Related patches:
+
+* gpg: accept subkeys with a good revocation but no self-sig during import
+* gpg: allow import of previously known keys, even without UIDs
+* tests: add test cases for import without uid
+
+## Do not delete data automatically
+
+Upstream GnuPG performs "import-clean" by default during updates from keyservers.
+This removes older self-signatures from keys, however it may be desirable to keep these for historical purposes.
+A user may invoke "import-clean" by hand if these are not required.
+
+Related patches:
+
+* gpg: drop import-clean from default keyserver import options
+
+## Treat LibrePGP as optional
+
+Upstream GnuPG implemented the RFC4880-bis document before it had been formally accepted by the IETF.
+Subsequent changes to the document (now RFC9580) were rejected by GnuPG and the old RFC4880-bis document was republished and renamed to "LibrePGP".
+Upstream GnuPG now generates these "LibrePGP" artifacts by default, breaking compatibility with the OpenPGP specification.
+
+Related patches:
+
+* Do not use OCB mode even if AEAD: OCB key preference is set.
+* Do not set AEAD: OCB key preference on new keys.
+* Revert the introduction of the RFC4880bis draft into defaults
+
+## Support systemd
+
+Upstream GnuPG no longer officially supports systemd, even though it is used by a significant number of Linux distributions.
+
+Related patches:
+
+* avoid-systemd-deprecation-warning
+* Add systemd support for keyboxd
+* doc: Remove profile and systemd example files.
