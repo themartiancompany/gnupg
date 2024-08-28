@@ -1,0 +1,15 @@
+image: debian:testing
+
+job:on-schedule:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+  script:
+    - apt-get update
+    - apt-get -y install git
+    - git clone https://dev.gnupg.org/source/gnupg/
+    - cd gnupg
+    - git remote add freepg https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/freepg/gnupg
+    - git push --all freepg
+    - git push --tags freepg
+  variables:
+    DEBIAN_FRONTEND: noninteractive
