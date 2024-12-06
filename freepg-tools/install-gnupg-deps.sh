@@ -35,7 +35,7 @@ shopt -qs failglob
 typeset -x CONFIG_SHELL=$(command -v bash)
 
 # Stash component versions and script shortlink in variables for easy updating
-LIBGPG_ERROR_VER=1.50
+LIBGPG_ERROR_VER=1.51
 LIBGCRYPT_VER=1.11.0
 LIBKSBA_VER=1.6.7
 LIBASSUAN_VER=3.0.1
