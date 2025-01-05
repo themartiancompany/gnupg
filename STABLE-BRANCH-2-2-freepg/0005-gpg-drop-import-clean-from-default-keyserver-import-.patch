@@ -1,4 +1,4 @@
-From 3e227fa7f3f1f7dea1cc55035e7dbbc37b6f1137 Mon Sep 17 00:00:00 2001
+From 636cc69b2e33530ac9e8f24a783471de4f965b06 Mon Sep 17 00:00:00 2001
 From: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
 Date: Mon, 15 Jul 2019 16:24:35 -0400
 Subject: gpg: drop import-clean from default keyserver import options
@@ -16,14 +16,28 @@ to be purely additive.
 GnuPG-Bug-Id: 4628
 Signed-off-by: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
 ---
- g10/gpg.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ doc/gpg.texi | 2 +-
+ g10/gpg.c    | 3 +--
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
+diff --git a/doc/gpg.texi b/doc/gpg.texi
+index a190b2f4f..a7dfc1d42 100644
+--- a/doc/gpg.texi
++++ b/doc/gpg.texi
+@@ -2085,7 +2085,7 @@ are available for all keyserver types, some common options are:
+ 
+ @end table
+ 
+-The default list of options is: "self-sigs-only, import-clean,
++The default list of options is: "self-sigs-only,
+ repair-keys, repair-pks-subkey-bug, export-attributes,
+ honor-pka-record". However, if
+ the actual used source is an LDAP server "no-self-sigs-only" is
 diff --git a/g10/gpg.c b/g10/gpg.c
-index f431a2676..2b30fdbbe 100644
+index 16b54b0f6..3ad38c07f 100644
 --- a/g10/gpg.c
 +++ b/g10/gpg.c
-@@ -2413,8 +2413,7 @@ main (int argc, char **argv)
+@@ -2420,8 +2420,7 @@ main (int argc, char **argv)
      opt.export_options = EXPORT_ATTRIBUTES;
      opt.keyserver_options.import_options = (IMPORT_REPAIR_KEYS
  					    | IMPORT_REPAIR_PKS_SUBKEY_BUG
@@ -34,5 +48,5 @@ index f431a2676..2b30fdbbe 100644
      opt.keyserver_options.options = KEYSERVER_HONOR_PKA_RECORD;
      opt.verify_options = (LIST_SHOW_UID_VALIDITY
 -- 
-2.43.0
+2.45.2
 
