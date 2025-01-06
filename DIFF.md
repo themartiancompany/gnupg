@@ -45,3 +45,11 @@ Related patches:
 * avoid-systemd-deprecation-warning
 * Add systemd support for keyboxd
 * doc: Remove profile and systemd example files.
+
+## Improve Cryptographic Defaults
+
+Upstream GnuPG contains some cryptographic choices that are weaker or slower than a modern analysis would recommend.
+
+* Augment default El Gamal key size from 2048 to 3072 bits (this aligns with RSA and DSA defaults)
+* Default to AES256 over AES128 (only necessary for 2.2; 2.4 is already AES256 by default)
+* Prefer SHA512 over SHA256 (SHA512 is more performant on 64-bit architectures than SHA256)
