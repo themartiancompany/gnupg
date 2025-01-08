@@ -43,6 +43,13 @@ Upstream fixed the problem in 2.4.4, but did not fix it on the 2.2 branch.
 
 * gpg: Report BEGIN_* status before examining the input.
 
+## Import a revocation certificate for an expired trusted key without failure
+
+GnuPG 2.2.45 and 2.4.6 introduced an error when an expired ultimately trusted key was encountered, even when importing a revocation certificate.
+Upstream fixed the problem in 2.4.7, but did not fix it on the 2.2 branch.
+
+* gpg: Do not fail with an error for a "Note:" diagnostic
+
 ## Support systemd
 
 Upstream GnuPG no longer officially supports systemd, even though it is used by a significant number of Linux distributions.
