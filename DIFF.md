@@ -36,6 +36,13 @@ Related patches:
 * Do not set AEAD: OCB key preference on new keys.
 * Revert the introduction of the RFC4880bis draft into defaults
 
+## Interact as expected with EasyPG
+
+GnuPG 2.2.42 and 2.4.1 both broke decades of interaction with the "easypg" package in emacs by creating a deadlock in the pattern of interaction when using the status file descriptor.
+Upstream fixed the problem in 2.4.4, but did not fix it on the 2.2 branch.
+
+* gpg: Report BEGIN_* status before examining the input.
+
 ## Support systemd
 
 Upstream GnuPG no longer officially supports systemd, even though it is used by a significant number of Linux distributions.
