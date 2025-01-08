@@ -11,8 +11,9 @@ FreePG is intended to assist these downstreams to co-ordinate their patching eff
 FreePG has the following goals:
 
 1. Minimise divergence from the IETF OpenPGP specification
-2. Support reading of LibrePGP artifacts for compatibility
-3. Support the maintenance needs of downstream distributions
+1. Support reading of LibrePGP artifacts for compatibility
+1. Fix security issues that remain unresolved upstream
+1. Support the maintenance needs of downstream distributions
 
 See `DIFF.md` for a full list of current differences.
 
@@ -40,3 +41,5 @@ All other branches, including the default branch `main`, are used to maintain th
 Patches are sourced from various downstreams, see `SOURCES.md` for a (non-exhaustive) list.
 The applied patches are kept in the `*-freepg` subdirectories of this directory.
 These may differ from the downstream patches slightly due to merge conflict resolution, but are attributed to their original authors.
+
+To contribute patches to FreePG, please follow the guidance in CONTRIBUTING.md .
