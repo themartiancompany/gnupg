@@ -1,0 +1,59 @@
+Maintainer guidelines for FreePG's GnuPG patch set
+==================================================
+
+(WORK IN PROGRESS!)
+
+FreePG maintainers currently need to perform the following tasks manually:
+
+When someone submits a GnuPG patch
+----------------------------------
+
+An MR that intends to update the GnuPG codebase will add a unified-diff format patch file to one or more of the following subdirectories:
+
+* `master-freepg`
+* `STABLE-BRANCH-2-4-freepg`
+* `STABLE-BRANCH-2-2-freepg`
+
+The name of the subdirectory indicates the target branch that the patch file should be applied to.
+The Merge Request MUST target the `main` branch, NOT the target branch of the patch.
+
+It is recommended that a separate MR be opened for each patch, or for each set of patches if those patches have similar effect across multiple branches.
+If an MR contains such a set, the patch files in each subdirectory should be named identically.
+
+The patch files will be applied to the target branches in lexical order, therefore it is recommended to use monotonically increasing numbers as a prefix to the patch filename.
+
+### Maintainer tasks
+
+1. Check that the patch filename prefixes are monotonically increasing. If not, you can still merge the MR but you SHOULD immediately commit a `git mv` that fixes the numbering.
+1. On your local machine, run `git fetch --all`.
+1. Check out `main`, `git pull` the latest changes, and then run `./freepg-tools/apply-patchlog.sh` from the root of the repository.
+1. Check the console log or the logfile `./apply-patchlog.log` to ensure the new patch file(s) were successfully applied.
+1. If successful, `git push` the modified branch(es).
+
+You should also check to see whether any of the patches can be back- or forward-ported to other branches.
+If so, copy the patch file to the target subdirectory and repeat the above process.
+
+When upstream tags a new release
+--------------------------------
+
+When upstream creates a new release tag, a corresponding freepg release should be made.
+
+1. Run `git fetch --all` on your local machine to ensure you have the latest changes.
+1. Check out the `*-freepg` branch corresponding to the upstream branch with the new tag.
+1. Run `git rebase $UPSTREAM_TAG` to apply the FreePG patches on top of the new upstream tag. Always rebase on the upstream *tag* and NOT the upstream branch.
+1. Run `git push -f` and wait for the CI to run the test suite.
+1. In the meantime, check to see if there have been any upstream changes that require reversion; if so, pause here until any reverse patches have been applied and tested.
+1. Once you are happy, run `git tag -s "${UPSTREAM_TAG}-freepg" -m "${UPSTREAM_TAG}-freepg"` and then `git push --tags`.
+
+If an interim patch release is required
+---------------------------------------
+
+Sometimes, we may wish to release an interim FreePG patch release - for example, if a downstream security fix has been added to the FreePG patches.
+Releases corresponding to upstream releases have an implicit patch number of zero, which is omitted from the numbering scheme.
+Interim FreePG patch releases are suffixed with nonzero patch numbers; this is similar to common linux distribution practice, e.g. Debian.
+
+To tag an interim patch release, make sure that the latest patches have been applied as above, then:
+
+1. Check out the appropriate `*-freepg` branch on your local machine, and `git pull` the latest changes.
+1. Run `git tag -s "${UPSTREAM_TAG}-freepg-${FREEPG_PATCH}" -m "${UPSTREAM_TAG}-freepg-${FREEPG_PATCH}"` and then `git push --tags`.
+
