@@ -72,3 +72,9 @@ GnuPG 2.2.45 and 2.4.6 introduced an error when an expired ultimately trusted ke
 Upstream fixed the problem in 2.4.7, but did not fix it on the 2.2 branch.
 
 * gpg: Do not fail with an error for a "Note:" diagnostic
+
+### Ship Dutch Localization
+
+Due to an oversight, the 2.2 series doesn't ship a Dutch translation.
+
+* Ship dutch translation (po/nl.po)
