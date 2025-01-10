@@ -36,20 +36,6 @@ Related patches:
 * Do not set AEAD: OCB key preference on new keys.
 * Revert the introduction of the RFC4880bis draft into defaults
 
-## Interact as expected with EasyPG
-
-GnuPG 2.2.42 and 2.4.1 both broke decades of interaction with the "easypg" package in emacs by creating a deadlock in the pattern of interaction when using the status file descriptor.
-Upstream fixed the problem in 2.4.4, but did not fix it on the 2.2 branch.
-
-* gpg: Report BEGIN_* status before examining the input.
-
-## Import a revocation certificate for an expired trusted key without failure
-
-GnuPG 2.2.45 and 2.4.6 introduced an error when an expired ultimately trusted key was encountered, even when importing a revocation certificate.
-Upstream fixed the problem in 2.4.7, but did not fix it on the 2.2 branch.
-
-* gpg: Do not fail with an error for a "Note:" diagnostic
-
 ## Support systemd
 
 Upstream GnuPG no longer officially supports systemd, even though it is used by a significant number of Linux distributions.
@@ -67,3 +53,22 @@ Upstream GnuPG contains some cryptographic choices that are weaker or slower tha
 * Augment default El Gamal key size from 2048 to 3072 bits (this aligns with RSA and DSA defaults)
 * Default to AES256 over AES128 (only necessary for 2.2; 2.4 is already AES256 by default)
 * Prefer SHA512 over SHA256 (SHA512 is more performant on 64-bit architectures than SHA256)
+
+## 2.2 catch-up
+
+For several months, upstream has declined to apply fixes to the 2.2 branch while fixing things in 2.4 and master.
+FreePG aims to apply comparable fixes to the 2.2 branch to keep the bugfixing comparable.
+
+### Interact as expected with EasyPG
+
+GnuPG 2.2.42 and 2.4.1 both broke decades of interaction with the "easypg" package in emacs by creating a deadlock in the pattern of interaction when using the status file descriptor.
+Upstream fixed the problem in 2.4.4, but did not fix it on the 2.2 branch.
+
+* gpg: Report BEGIN_* status before examining the input.
+
+### Import a revocation certificate for an expired trusted key without failure
+
+GnuPG 2.2.45 and 2.4.6 introduced an error when an expired ultimately trusted key was encountered, even when importing a revocation certificate.
+Upstream fixed the problem in 2.4.7, but did not fix it on the 2.2 branch.
+
+* gpg: Do not fail with an error for a "Note:" diagnostic
