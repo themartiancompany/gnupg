@@ -28,10 +28,26 @@ The patch files will be applied to the target branches in lexical order, therefo
 1. On your local machine, run `git fetch --all`.
 1. Check out `main`, `git pull` the latest changes, and then run `./freepg-tools/apply-patchlog.sh` from the root of the repository.
 1. Check the console log or the logfile `./apply-patchlog.log` to ensure the new patch file(s) were successfully applied.
-1. If successful, `git push` the modified branch(es).
+1. If successful, run `git push origin ${BRANCH}-freepg --` for each modified branch.
 
 You should also check to see whether any of the patches can be back- or forward-ported to other branches.
 If so, copy the patch file to the target subdirectory and repeat the above process.
+
+To apply patches only to certain branch(es), set the environment variable `BRANCHES` to a whitespace-separated list of *upstream* branch names, e.g.:
+
+        BRANCHES="master STABLE-BRANCH-2-4" ./apply-patchlog.log
+
+When modifying an existing GnuPG patch
+--------------------------------------
+
+Sometimes it is more convenient to modify an existing patch file instead of creating a new one.
+An MR that modifies an existing patch requires the history of the target branch(es) to be rewritten.
+This is done by following the same process as above, but setting the environment variable `RESET=1`, e.g.:
+
+        BRANCHES=master RESET=1 ./apply-patchlog.log
+
+Beware that if `BRANCHES` is not supplied, this will rewrite the history of all `*-freepg` branches, not just the one with the modified patch file.
+Also note that when pushing you will need to supply `--force`.
 
 When upstream tags a new release
 --------------------------------
