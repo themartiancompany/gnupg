@@ -1,21 +1,25 @@
-From 7b44ec47360a61a05de539fa877d03581678c8b9 Mon Sep 17 00:00:00 2001
-From: Werner Koch <wk@gnupg.org>
+From: FreePG maintainers
 Date: Mon, 23 Jan 2023 16:34:19 +0100
-Subject: doc: Remove profile and systemd example files.
+Subject: Ship sample systemd unit files
 
---
+This reverts the systemd-relevant parts of upstream's
+eae28f1bd4a5632e8f8e85b7248d1c4d4a10a5ed
 
-The profiles are not any longer useful because global options are way
-more powerful (/etc/gnupg/gpg.conf et al.).  The use of systemd is
-deprecated because of additional complexity and the race between
-systemd based autolaunching and the explicit gnupg based and lockfile
-protected autolaunching.
+In that commit, Werner Koch wrote:
+
+> The use of systemd is deprecated because of additional complexity
+> and the race between systemd based autolaunching and the explicit
+> gnupg based and lockfile protected autolaunching.
+
+FreePG aims to support socket-activated systemd integration for modern
+Gnu/Linux systems that use GnuPG.  That integration does not appear to
+actually have the race condition posited by Werner above, as described
+by Coelacanthus in https://dev.gnupg.org/T6336#171407
 
 GnuPG-bug-id: 6336
 ---
  doc/Makefile.am                               |  8 +++
  doc/examples/README                           |  2 +
- doc/examples/gpgconf.conf                     |  4 --
  doc/examples/systemd-user/README              | 66 +++++++++++++++++++
  doc/examples/systemd-user/dirmngr.service     |  8 +++
  doc/examples/systemd-user/dirmngr.socket      | 11 ++++
@@ -24,7 +28,7 @@ GnuPG-bug-id: 6336
  .../systemd-user/gpg-agent-ssh.socket         | 13 ++++
  doc/examples/systemd-user/gpg-agent.service   |  8 +++
  doc/examples/systemd-user/gpg-agent.socket    | 12 ++++
- 11 files changed, 154 insertions(+), 4 deletions(-)
+ 10 files changed, 154 insertions(+), 0 deletions(-)
  create mode 100644 doc/examples/systemd-user/README
  create mode 100644 doc/examples/systemd-user/dirmngr.service
  create mode 100644 doc/examples/systemd-user/dirmngr.socket
@@ -35,7 +39,7 @@ GnuPG-bug-id: 6336
  create mode 100644 doc/examples/systemd-user/gpg-agent.socket
 
 diff --git a/doc/Makefile.am b/doc/Makefile.am
-index de032bffc..c0e3786e1 100644
+index fad425db7..7031848e7 100644
 --- a/doc/Makefile.am
 +++ b/doc/Makefile.am
 @@ -25,6 +25,14 @@ examples = examples/README examples/scd-event examples/trustlist.txt	\
@@ -66,20 +70,6 @@ index cd341ab57..67508c471 100644
  qualified.txt   Sample file for qualified.txt.
  
  common.conf     Sample file for common options.
-diff --git a/doc/examples/gpgconf.conf b/doc/examples/gpgconf.conf
-index 314b955b9..a61d4d453 100644
---- a/doc/examples/gpgconf.conf
-+++ b/doc/examples/gpgconf.conf
-@@ -1,9 +1,5 @@
- # gpgconf.conf - configuration for gpgconf
- #----------------------------------------------------------------------
--#
--# === The use of this feature is deprecated ===
--# == Please use the more powerful global options. ==
--#
- # This file is read by gpgconf(1) to setup defaults for all or
- # specified users and groups.  It may be used to change the hardwired
- # defaults in gpgconf and to enforce certain values for the various
 diff --git a/doc/examples/systemd-user/README b/doc/examples/systemd-user/README
 new file mode 100644
 index 000000000..43122f568
