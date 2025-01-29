@@ -54,6 +54,18 @@ Upstream GnuPG contains some cryptographic choices that are weaker or slower tha
 * Default to AES256 over AES128 (only necessary for 2.2; 2.4 is already AES256 by default)
 * Prefer SHA512 over SHA256 (SHA512 is more performant on 64-bit architectures than SHA256)
 
+## Avoid Memory Inspection Via ptrace
+
+`gpg-agent` may keep the user's secret key material (or passphrase) in RAM over time.
+On most GNU/Linux systems, each user can use `ptrace` to inspect the RAM of any process run under their account.
+This makes it relatively easy to extract the secret keys from the agent.
+
+One hardening step that can be taken is to turn off the `PR_SET_DUMPABLE` flag for the ssh-agent process.
+Upstream GnuPG declines to do this hardening, arguing that other mechanisms exist to extract the secret key.
+While other weaknesses surely exist, there's no compelling reason to leave this particular door open in the default configuration.
+
+* Avoid simple memory dumps via ptrace
+
 ## 2.2 catch-up
 
 For several months, upstream has declined to apply fixes to the 2.2 branch while fixing things in 2.4 and master.
