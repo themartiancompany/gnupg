@@ -44,7 +44,7 @@ Related patches:
 
 * avoid-systemd-deprecation-warning
 * Add systemd support for keyboxd
-* doc: Remove profile and systemd example files.
+* Ship sample systemd unit files
 
 ## Improve Cryptographic Defaults
 
