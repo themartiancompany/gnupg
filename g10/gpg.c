@@ -2287,6 +2287,12 @@ set_compliance_option (enum cmd_and_opt_values option)
       opt.def_new_key_algo = NULL;
       break;
     case oOpenPGP:
+      /* use MTIs from RFC 9580 at least: */
+      set_compliance_option (oGnuPG);
+      opt.compliance = CO_OPENPGP;
+      opt.flags.dsa2 = 1;
+      opt.allow_freeform_uid = 1;
+      break;
     case oRFC4880:
       set_compliance_option (oGnuPG);
       /* This is effectively the same as RFC2440, but with
