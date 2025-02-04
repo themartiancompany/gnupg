@@ -2519,7 +2519,7 @@ main (int argc, char **argv)
     opt.passphrase_repeat = 1;
     opt.emit_version = 0;
     opt.weak_digests = NULL;
-    set_compliance_option (oGnuPG);
+    set_compliance_option (oOpenPGP);
 
     /* Check special options given on the command line.  */
     orig_argc = argc;
