@@ -490,7 +490,7 @@ keygen_set_std_prefs (const char *string,int personal)
 	      strcat(dummy_string,"S7 ");
 	    strcat(dummy_string,"S2 "); /* 3DES */
 
-            if (!openpgp_aead_test_algo (AEAD_ALGO_OCB))
+            if ((opt.compliance == CO_GNUPG) && (!openpgp_aead_test_algo (AEAD_ALGO_OCB)))
 	      strcat(dummy_string,"A2 ");
 
             if (personal)
@@ -974,8 +974,10 @@ keygen_upd_std_prefs (PKT_signature *sig, void *opaque)
 
   /* Make sure that the MDC feature flag is set if needed.  */
   add_feature_mdc (sig,mdc_available);
-  add_feature_aead (sig, aead_available);
-  add_feature_v5 (sig, 1);
+  if (opt.compliance == CO_GNUPG) {
+    add_feature_aead (sig, aead_available);
+    add_feature_v5 (sig, 1);
+  }
   add_keyserver_modify (sig,ks_modify);
   keygen_add_keyserver_url(sig,NULL);
 
@@ -4129,7 +4131,13 @@ parse_key_parameter_part (ctrl_t ctrl,
                 }
             }
           else if (!ascii_strcasecmp (s, "v5"))
+            {
+              if (opt.compliance != CO_GNUPG) {
+                log_error (_("Cannot create a v5 key without --compliance=gnupg"));
+                return gpg_error (GPG_ERR_UNKNOWN_VERSION);
+              }
             keyversion = 5;
+            }
           else if (!ascii_strcasecmp (s, "v4"))
             keyversion = 4;
           else
@@ -4310,6 +4318,11 @@ parse_key_parameter_part (ctrl_t ctrl,
   /* Ed448, X448 and the PQC algos must only be used as v5 keys.  */
   if (is_448 || is_pqc)
     {
+      if (opt.compliance != CO_GNUPG)
+        {
+          log_error(_("Cannot create Ed448 or Curve448 key without --compliance=gnupg.\n"));
+          return gpg_error (GPG_ERR_PUBKEY_ALGO);
+        }
       if (keyversion == 4)
         log_info (_("WARNING: v4 is specified, but overridden by v5.\n"));
 
