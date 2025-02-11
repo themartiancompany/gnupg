@@ -31,6 +31,14 @@
 		   `(--with-fingerprint
 		     --list-secret-keys ,(exact id))))))
 
+(define (count-8192-keys id)
+  (length (filter (lambda (x) (and (string=? "sec" (car x))
+			   (string=? "8192" (caddr x))))
+		  (gpg-with-colons
+		   `(--with-fingerprint
+		     --list-secret-keys ,(exact id))))))
+
+(define mega "Mega <mega@invalid.example.net>")
 (define alpha "Alpha <alpha@invalid.example.net>")
 (define bravo "Bravo <bravo@invalid.example.net>")
 (define charlie "Charlie <charlie@invalid.example.net>")
@@ -52,6 +60,11 @@
 
 (assert (= 1 (count-uids-of-secret-key alpha)))
 (assert (not (equal? "" (:expire (assoc "pub" keyinfo)))))
+
+(info "Checking quick key generation of large RSA key...")
+(call-check `(,@GPG --enable-large-rsa --quick-generate-key ,mega rsa8192))
+
+(assert (= 1 (count-8192-keys mega)))
 
 (info "Checking that we can add a user ID...")
 
