@@ -406,6 +406,7 @@ gpg_error_t get_pubkey_byfprint_fast (PKT_public_key *pk,
    the user ids.  */
 gpg_error_t get_keyblock_byfprint_fast (kbnode_t *r_keyblock,
                                         KEYDB_HANDLE *r_hd,
+                                        int primary_only,
                                         const byte *fprint, size_t fprint_len,
                                         int lock);
 
