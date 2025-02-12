@@ -46,6 +46,14 @@ Related patches:
 * Add systemd support for keyboxd
 * Ship sample systemd unit files
 
+## Reduce Attack Surface when Decompressing
+
+Upstream GnuPG exposes unnecessary attack surface of the decompression routines, even in contexts where compression is not used.
+
+Related patches:
+
+* Disallow compressed signatures and certificates
+
 ## Improve Cryptographic Defaults
 
 Upstream GnuPG contains some cryptographic choices that are weaker or slower than a modern analysis would recommend.
