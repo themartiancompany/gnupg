@@ -1,9 +1,9 @@
 From: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
-Date: Thu, 7 Sep 2017 18:49:35 -0400
-Subject: gpg: Default to SHA-512 for all signature types on RSA keys.
+Date: Wed, 05 Feb 2025 18:03:42 -0500
+Subject: gpg: Always support and default to using SHA-512.
 
 * g10/main.h (DEFAULT_DIGEST_ALGO): Use SHA512 instead of SHA256 in
---gnupg mode (leave strict RFC and PGP modes alone).
+  standard modes. Use SHA256 for PGP8, and SHA1 for archaic modes.
 * configure.ac: Do not allow disabling sha512.
 * g10/misc.c (map_md_openpgp_to_gcry): Always support SHA512.
 
@@ -12,6 +12,13 @@ Subject: gpg: Default to SHA-512 for all signature types on RSA keys.
 SHA512 is more performant on most 64-bit platforms than SHA256, and
 offers a better security margin.  It is also widely implemented.
 
+RFC 4880 specifies SHA512, and any 4880-compatible client in the last
+10 years supports it.  According to doc/gpg.texi, PGP 8 supports
+SHA256.  There's no clear reason to default to SHA1 for compatibility
+with those clients.  (RFC 2440 and PGP7 don't support SHA256, so leave
+that alone)
+
+GnuPG-bug-id: 7516
 Signed-off-by: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
 ---
  configure.ac | 2 +-
@@ -41,7 +48,7 @@ index a0f29e4..7865632 100644
  #endif
  
 -#define DEFAULT_DIGEST_ALGO     ((GNUPG)? DIGEST_ALGO_SHA256:DIGEST_ALGO_SHA1)
-+#define DEFAULT_DIGEST_ALGO     ((GNUPG)? DIGEST_ALGO_SHA512:DIGEST_ALGO_SHA1)
++#define DEFAULT_DIGEST_ALGO     ((PGP7||RFC2440)?DIGEST_ALGO_SHA1:((PGP8)?DIGEST_ALGO_SHA256:DIGEST_ALGO_SHA512))
  #define DEFAULT_S2K_DIGEST_ALGO DIGEST_ALGO_SHA1
  #ifdef HAVE_ZIP
  # define DEFAULT_COMPRESS_ALGO   COMPRESS_ALGO_ZIP
