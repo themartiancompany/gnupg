@@ -52,7 +52,7 @@ new file mode 100755
 index 000000000..727a027c6
 --- /dev/null
 +++ b/tests/openpgp/import-incomplete.scm
-@@ -0,0 +1,68 @@
+@@ -0,0 +1,67 @@
 +#!/usr/bin/env gpgscm
 +
 +;; Copyright (C) 2016 g10 Code GmbH
@@ -120,7 +120,6 @@ index 000000000..727a027c6
 +			(string-contains? line "0843DA969AA8DAFB")))
 +		 (string-split-newlines c))
 +	    (exit 1)))))
-+
 diff --git a/tests/openpgp/import-incomplete/primary+revocation.asc b/tests/openpgp/import-incomplete/primary+revocation.asc
 new file mode 100644
 index 000000000..6b7b60802
