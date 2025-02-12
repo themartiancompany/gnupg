@@ -35,7 +35,7 @@ If so, copy the patch file to the target subdirectory and repeat the above proce
 
 To apply patches only to certain branch(es), set the environment variable `BRANCHES` to a whitespace-separated list of *upstream* branch names, e.g.:
 
-        BRANCHES="master STABLE-BRANCH-2-4" ./apply-patchlog.log
+        BRANCHES="master STABLE-BRANCH-2-4" ./freepg-tools/apply-patchlog.sh
 
 When modifying an existing GnuPG patch
 --------------------------------------
@@ -44,7 +44,7 @@ Sometimes it is more convenient to modify an existing patch file instead of crea
 An MR that modifies an existing patch requires the history of the target branch(es) to be rewritten.
 This is done by following the same process as above, but setting the environment variable `RESET=1`, e.g.:
 
-        BRANCHES=master RESET=1 ./apply-patchlog.log
+        BRANCHES=master RESET=1 ./freepg-tools/apply-patchlog.sh
 
 Beware that if `BRANCHES` is not supplied, this will rewrite the history of all `*-freepg` branches, not just the one with the modified patch file.
 Also note that when pushing you will need to supply `--force`.
