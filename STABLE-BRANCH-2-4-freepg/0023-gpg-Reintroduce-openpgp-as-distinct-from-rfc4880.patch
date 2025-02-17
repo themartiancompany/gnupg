@@ -11,8 +11,6 @@ oRFC4880; re-point oDE_VS to use oRFC4880 to avoid changing oDE_VS.
 * g10/misc.c (compliance_failure): Describe standards modes
 * doc/gpg.texi: (Compliance options): distinguish between --rfc4880
 and --openpgp
-* g10/main.h (DEFAULT_DIGEST_ALGO): fall back cleanly, enabling
-SHA512 for CO_OPENPGP (see also MR !12)
 --
 
 This change adopts baseline MTI digest algorithms for modern OpenPGP
@@ -24,7 +22,6 @@ Signed-off-by: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
  common/compliance.h |  2 +-
  doc/gpg.texi        | 15 ++++++---------
  g10/gpg.c           |  7 +++++++
- g10/main.h          |  2 +-
  g10/misc.c          |  8 ++++++--
  g10/options.h       |  1 +
  7 files changed, 27 insertions(+), 14 deletions(-)
@@ -127,19 +124,6 @@ index 2b1f47088..3da1789b5 100644
      case oRFC4880:
        set_compliance_option (oGnuPG);
        /* This is effectively the same as RFC2440, but with
-diff --git a/g10/main.h b/g10/main.h
-index 9ce681e16..4b9aa28a0 100644
---- a/g10/main.h
-+++ b/g10/main.h
-@@ -41,7 +41,7 @@
- # define DEFAULT_CIPHER_ALGO     CIPHER_ALGO_3DES
- #endif
- 
--#define DEFAULT_DIGEST_ALGO     ((GNUPG)? DIGEST_ALGO_SHA512:DIGEST_ALGO_SHA1)
-+#define DEFAULT_DIGEST_ALGO     ((PGP7||RFC2440)?DIGEST_ALGO_SHA1:((PGP8)?DIGEST_ALGO_SHA256:DIGEST_ALGO_SHA512))
- #define DEFAULT_S2K_DIGEST_ALGO  DEFAULT_DIGEST_ALGO
- #ifdef HAVE_ZIP
- # define DEFAULT_COMPRESS_ALGO   COMPRESS_ALGO_ZIP
 diff --git a/g10/misc.c b/g10/misc.c
 index 0e6d9d56c..b54f15250 100644
 --- a/g10/misc.c
