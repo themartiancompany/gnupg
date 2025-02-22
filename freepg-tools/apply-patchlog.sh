@@ -22,8 +22,10 @@ shopt -qs failglob
 # Export environment variable to keep all build processes using bash shell
 typeset -x CONFIG_SHELL=$(command -v bash)
 
-# Check out main branch on error
-cleanup() { git checkout main ;}
+src_branch=$(git rev-parse --abbrev-ref HEAD)
+
+# Return to current branch on error
+cleanup() { git checkout "$src_branch" ;}
 trap cleanup ERR
 
 : ${BRANCHES:="STABLE-BRANCH-2-2 STABLE-BRANCH-2-4 master"}
@@ -39,7 +41,7 @@ for branch in ${BRANCHES}; do (
 	git checkout "${branch}-freepg" --
 	if [[ ${RESET:-} ]]; then
 		echo -e "\nResetting to upstream ..."
-		git reset --hard "$(git merge-base "${branch}-freepg" "${branch}")"
+		git reset --hard "$(git merge-base "${branch}-freepg" "origin/${branch}")" --
 	fi
 	for patch in "$tmpdir/${branch}-freepg"/*.patch; do
 		echo -e "\nApplying patchfile $patch ..."
@@ -53,7 +55,7 @@ for branch in ${BRANCHES}; do (
 		fi
 		done
 	echo -e "\nFinished patching $branch -- $success succeeded, $failed failed\n"
-	git checkout main --
+	git checkout "$src_branch" --
 ) | tee -a apply-patchlog.log; done
 
 rm -rf "$tmpdir"

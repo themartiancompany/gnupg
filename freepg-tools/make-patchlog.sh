@@ -22,12 +22,12 @@ shopt -qs failglob
 # Export environment variable to keep all build processes using bash shell
 typeset -x CONFIG_SHELL=$(command -v bash)
 
-BRANCHES=( STABLE-BRANCH-2-2 STABLE-BRANCH-2-4 master )
+: ${BRANCHES:="STABLE-BRANCH-2-2 STABLE-BRANCH-2-4 master"}
 
-for branch in ${BRANCHES[@]}; do (
+for branch in ${BRANCHES}; do (
 	cd "${branch}-freepg"
-	rm *.patch
-	git format-patch -k "${branch}..${branch}-freepg"
+	rm *.patch || true
+	git format-patch -k "origin/${branch}..${branch}-freepg"
 ); done
 
 echo "Successfully populated patchsets"
