@@ -12,7 +12,10 @@ option is.
 
 --
 
-Signed-off-by: Daniel Kahn Gillmor
+This change is made with the purpose of not inflicting LibrePGP
+material on the ecosystem generally unless the user wants it done.
+
+Signed-off-by: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
 ---
  doc/gpg.texi              | 8 ++++----
  g10/gpg.c                 | 2 +-
