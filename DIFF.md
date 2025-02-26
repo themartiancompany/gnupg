@@ -136,3 +136,13 @@ Upstream fixed the problem in 2.4.7, but did not fix it on the 2.2 branch.
 Due to an oversight, the 2.2 series doesn't ship a Dutch translation.
 
 * Ship dutch translation (po/nl.po)
+
+### Avoid Signature Verification Denial of Service
+
+Every version of GnuPG preceding 2.4.8/2.5.4 is subject to a denial of service attack that can block arbitrary signature verifications from succeeding.
+FreePG backports the fixes from 2.4 to 2.2.
+
+* gpg: Lookup key for merging/inserting only by primary key
+* gpg: Remove a signature check function wrapper
+* gpg: Fix a verification DoS due to a malicious subkey in the keyring
+* gpg: Fix regression for the recent malicious subkey DoS fix
