@@ -25,8 +25,9 @@ typeset -x CONFIG_SHELL=$(command -v bash)
 : ${BRANCHES:="STABLE-BRANCH-2-2 STABLE-BRANCH-2-4 master"}
 
 for branch in ${BRANCHES}; do (
-	cd "${branch}-freepg"
-	rm *.patch || true
+	rm -rf "${branch}-freepg.temp" || true
+	mkdir -p "${branch}-freepg.temp"
+	cd "${branch}-freepg.temp"
 	git format-patch -k "origin/${branch}..${branch}-freepg"
 ); done
 
