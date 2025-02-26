@@ -1,3 +1,4 @@
 # keep the build cache
 .deps
 apply-patchlog.log
+*.temp

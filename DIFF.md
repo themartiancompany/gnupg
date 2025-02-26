@@ -30,11 +30,22 @@ Upstream GnuPG implemented the RFC4880-bis document before it had been formally 
 Subsequent changes to the document (now RFC9580) were rejected by GnuPG and the old RFC4880-bis document was republished and renamed to "LibrePGP".
 Upstream GnuPG now generates these "LibrePGP" artifacts by default, breaking compatibility with the OpenPGP specification.
 
-Related patches:
+FreePG defaults to producing OpenPGP-compatible artifacts by default.
+In the 2.4 and master series of FreePG, you can use `--compliance=gnupg` or `--gnupg` (or the equivalent in `~/.gnupg/gpg.conf`) to enable production of LibrePGP artifacts.
+
+Related patches (2.2 branch):
 
 * Do not use OCB mode even if AEAD: OCB key preference is set.
 * Do not set AEAD: OCB key preference on new keys.
-* Revert the introduction of the RFC4880bis draft into defaults
+
+Related patches (2.4 and master):
+
+* Sync compliance mode cleanup with master (2.4 only)
+* emit RSA pubkey algorithm when in compatibility mode
+* Reintroduce `--openpgp` as distinct from `--rfc4880`
+* Emit LibrePGP material only in `--compliance=gnupg`
+* `--gpgconf-list` reports actual compliance mode
+* Default to `--compliance=openpgp`
 
 ## Support systemd
 
