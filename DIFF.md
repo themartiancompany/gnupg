@@ -57,6 +57,7 @@ Related patches:
 * Add systemd support for keyboxd
 * Ship sample systemd unit files
 * ssh-agent emulation under systemd: inject `SSH_AUTH_SOCK` at socket start/stop
+* add keyboxd systemd support
 
 ## Reduce Attack Surface when Decompressing
 
