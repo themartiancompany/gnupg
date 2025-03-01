@@ -87,6 +87,17 @@ While other weaknesses surely exist, there's no compelling reason to leave this 
 
 * Avoid simple memory dumps via ptrace
 
+## Handle Cleartext Signature Framework (CSF) Messages Correctly
+
+The OpenPGP specification makes clear that the body of a clearsigned message does *not* include the newline before the signatures.
+Upstream GnuPG's verification of CSF messages mistakenly includes the final newline in the verified message.
+And, Upstream GnuPG strips a final newline when signing a message that has one.
+
+The result of these complementary bugs is that roundtripping a message with a trailing newline through upstream GnuPG's CSF *looks* correct, but the message is subtly altered when verified with another OpenPGP implementation
+Furthermore, roundtripping a message that *doesn't* have a tailing newline through upstream GnuPG's CSF implementation changes the contents of the message by adding a trailing newline.
+
+* Fix newlines in Cleartext Signature Framework (CSF) messages
+
 ## 2.2 catch-up
 
 For several months, upstream has declined to apply fixes to the 2.2 branch while fixing things in 2.4 and master.
