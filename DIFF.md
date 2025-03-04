@@ -81,7 +81,7 @@ Upstream GnuPG contains some cryptographic choices that are weaker or slower tha
 On most GNU/Linux systems, each user can use `ptrace` to inspect the RAM of any process run under their account.
 This makes it relatively easy to extract the secret keys from the agent.
 
-One hardening step that can be taken is to turn off the `PR_SET_DUMPABLE` flag for the ssh-agent process.
+One hardening step that can be taken is to turn off the `PR_SET_DUMPABLE` flag for the gpg-agent process.
 Upstream GnuPG declines to do this hardening, arguing that other mechanisms exist to extract the secret key.
 While other weaknesses surely exist, there's no compelling reason to leave this particular door open in the default configuration.
 
