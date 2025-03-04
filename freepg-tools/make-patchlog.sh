@@ -14,6 +14,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 # =============================================================================
+#
+# This script takes the following envars:
+#
+# BRANCHES	A whitespace-separated list of *upstream* branches to dump from
+# TEMP		If set, use temporary branches instead
 
 # Basic shell built-ins to promote safe operation
 set -eu -o pipefail
@@ -23,12 +28,16 @@ shopt -qs failglob
 typeset -x CONFIG_SHELL=$(command -v bash)
 
 : ${BRANCHES:="STABLE-BRANCH-2-2 STABLE-BRANCH-2-4 master"}
+prefix=
+if [[ ${TEMP:-} ]]; then
+	prefix=temp/
+fi
 
 for branch in ${BRANCHES}; do (
-	rm -rf "${branch}-freepg.temp" || true
-	mkdir -p "${branch}-freepg.temp"
-	cd "${branch}-freepg.temp"
-	git format-patch -k "origin/${branch}..${branch}-freepg"
+	rm -rf "temp/${branch}-freepg" || true
+	mkdir -p "temp/${branch}-freepg"
+	cd "temp/${branch}-freepg"
+	git format-patch -k "origin/${branch}..${prefix}${branch}-freepg"
 ); done
 
 echo "Successfully populated patchsets"

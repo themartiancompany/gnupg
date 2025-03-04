@@ -42,9 +42,9 @@ When modifying an existing GnuPG patch
 
 Sometimes it is more convenient to modify an existing patch file instead of creating a new one.
 An MR that modifies an existing patch requires the history of the target branch(es) to be rewritten.
-This is done by following the same process as above, but setting the environment variable `RESET=1`, e.g.:
+This is done by following the same process as above, but setting the environment variable `ONTO=ROOT`, e.g.:
 
-        BRANCHES=master RESET=1 ./freepg-tools/apply-patchlog.sh
+        BRANCHES=master ONTO=ROOT ./freepg-tools/apply-patchlog.sh
 
 Beware that if `BRANCHES` is not supplied, this will rewrite the history of all `*-freepg` branches, not just the one with the modified patch file.
 Also note that when pushing you will need to supply `--force`.
@@ -72,4 +72,45 @@ To tag an interim patch release, make sure that the latest patches have been app
 
 1. Check out the appropriate `*-freepg` branch on your local machine, and `git pull` the latest changes.
 1. Run `git tag -s "${UPSTREAM_TAG}-freepg-${FREEPG_PATCH}" -m "${UPSTREAM_TAG}-freepg-${FREEPG_PATCH}"` and then `git push --tags`.
+
+Making a patchlog
+-----------------
+
+In the event of a merge conflict, it is often easiest to fix it in the target branch and then make a new patchlog from the branch.
+For example, if `master-freepg` contains a fixed-up set of patches, you can extract them by incanting:
+
+        BRANCHES=master ./freepg-tools/make-patchlog.sh
+
+The patchlog will be written to a directory under `temp/` corresponding to the branch(es) given.
+These patches can then be copied into the patch directories as necessary (but remember to normalise the patch numbering, see above).
+
+Note that since there will be one patch file per commit, you should run `rebase -i` in the branch(es) first.
+
+Dry run
+-------
+
+To perform a dry run, supply the environment variable `TEMP=1`, e.g.:
+
+        BRANCHES=master TEMP=1 ./freepg-tools/apply-patchlog.sh
+
+This will apply the current patchset against the latest upstream tags in each branch.
+To perform a dry run against the HEAD of each upstream branch instead, supply `ONTO=HEAD`:
+
+        BRANCHES=master TEMP=1 ONTO=HEAD ./freepg-tools/apply-patchlog.sh
+
+You can also make a patchlog from the dry run branch:
+
+        BRANCHES=master TEMP=1 ./freepg-tools/make-patchlog.sh
+
+### Alternative targets
+
+For testing purposes, you can apply the patchlog to various points in the upstream history by setting the `ONTO` environment variable to various values:
+
+* If "HEAD", apply to the HEAD of upstream
+* If "ROOT", apply to where each branch diverged from upstream (not applicable if TEMP is set)
+* If "TAG", apply to the latest tag in the remote upstream branch
+* If "ORIGIN", apply to the HEAD of the remote target branch
+* Otherwise, use the HEAD of the local target branch (==HEAD if TEMP is set)
+
+Beware that with `ONTO=ORIGIN`, patches that have already been applied to the remote target will fail; this is expected.
 
