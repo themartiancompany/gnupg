@@ -98,6 +98,13 @@ Furthermore, roundtripping a message that *doesn't* have a tailing newline throu
 
 * Fix newlines in Cleartext Signature Framework (CSF) messages
 
+## Consistent user experience with large RSA key generation
+
+Upstream supports generating 8192-bit RSA keys in batch mode, using the `--enable-large-rsa` flag, but not in quick or interactive mode.
+While 8192-bit keys are not recommended for general use, the UX inconsistency is regarded as a bug (see https://dev.gnupg.org/T6220).
+
+* Support large RSA keygen in non-batch mode
+
 ## 2.2 catch-up
 
 For several months, upstream has declined to apply fixes to the 2.2 branch while fixing things in 2.4 and master.
