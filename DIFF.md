@@ -105,6 +105,13 @@ While 8192-bit keys are not recommended for general use, the UX inconsistency is
 
 * Support large RSA keygen in non-batch mode
 
+## Verify text-mode Signatures over binary Literal Data Packets
+
+Upstream declines to normalize line-endings to CRLF in binary Literal Data Packets when verifying text-mode Signatures.
+The OpenPGP specification is clear that text-mode signatures must be made over CRLF line-endings, and makes no exception for different formats of Literal Data Packet.
+
+* gpg: Verify Text mode Signatures over binary Literal Data Packets
+
 ## 2.2 catch-up
 
 For several months, upstream has declined to apply fixes to the 2.2 branch while fixing things in 2.4 and master.
