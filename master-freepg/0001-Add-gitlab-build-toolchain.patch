@@ -97,7 +97,7 @@ index 000000000..084bd82cc
 +apt update
 +apt install -y bzip2 make gettext texinfo gnutls-bin libgnutls28-dev build-essential \
 +libbz2-dev zlib1g-dev libncurses5-dev libsqlite3-dev libldap2-dev libsecret-1-dev \
-+wget tar dh-autoreconf libgtk-3-dev imagemagick fig2dev git findutils
++wget tar dh-autoreconf libgtk-3-dev imagemagick fig2dev git findutils gnupg
 +
 +# Determine GnuPG version from the latest git tag
 +GNUPG_VER=$(git describe || true)
