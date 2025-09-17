@@ -92,7 +92,7 @@ for branch in ${BRANCHES}; do (
 	fi
 	for patch in "$tmpdir/${branch}-freepg"/*.patch; do
 		echo -e "\nApplying patchfile $patch ..."
-		if git apply --check "$patch" 2>>apply-patchlog.log ; then
+		if git apply --verbose --check "$patch" 2>>apply-patchlog.log ; then
 		    git am < "$patch"  && \
 		    echo -e "Successfully applied patchfile $patch"
 		    let ++success
