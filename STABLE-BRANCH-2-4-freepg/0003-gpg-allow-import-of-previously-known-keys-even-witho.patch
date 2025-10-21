@@ -22,7 +22,7 @@ index 2b470ee21..b5a9b43ae 100644
 --- a/g10/import.c
 +++ b/g10/import.c
 @@ -1996,7 +1996,6 @@ import_one_real (ctrl_t ctrl,
-   size_t an;
+   int non_self_or_utk = 0;
    char pkstrbuf[PUBKEY_STRING_SIZE];
    int merge_keys_done = 0;
 -  int any_filter = 0;
