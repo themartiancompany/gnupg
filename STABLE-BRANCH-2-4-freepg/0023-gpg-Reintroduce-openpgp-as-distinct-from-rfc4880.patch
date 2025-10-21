@@ -118,7 +118,7 @@ index 2b1f47088..3da1789b5 100644
 +      set_compliance_option (oGnuPG);
 +      opt.compliance = CO_OPENPGP;
 +      opt.flags.dsa2 = 1;
-+      opt.allow_non_selfsigned_uid = 1;
++      opt.allow_non_selfsigned_uid = 0;
 +      opt.allow_freeform_uid = 1;
 +      break;
      case oRFC4880:
