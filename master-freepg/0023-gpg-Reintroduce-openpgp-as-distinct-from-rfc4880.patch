@@ -1,8 +1,7 @@
-From 3708eb28f7360f267e58d6ae1a948a06d549acb6 Mon Sep 17 00:00:00 2001
+From f149ead6f32662d75039570b2b80e94991e62fdd Mon Sep 17 00:00:00 2001
 From: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
 Date: Tue, 4 Feb 2025 01:11:08 -0500
-Subject: [PATCH GnuPG 14/17] gpg: Reintroduce --openpgp as distinct from
- --rfc4880
+Subject: gpg: Reintroduce --openpgp as distinct from --rfc4880
 
 * common/compliance.{c,h}: add CO_OPENPGP
 * options.h: #define OPENPGP by analogy with RFC4880
@@ -21,13 +20,13 @@ Signed-off-by: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
  common/compliance.c |  6 +++++-
  common/compliance.h |  2 +-
  doc/gpg.texi        | 15 ++++++---------
- g10/gpg.c           |  7 +++++++
+ g10/gpg.c           |  6 ++++++
  g10/misc.c          |  8 ++++++--
  g10/options.h       |  1 +
- 7 files changed, 27 insertions(+), 14 deletions(-)
+ 6 files changed, 25 insertions(+), 13 deletions(-)
 
 diff --git a/common/compliance.c b/common/compliance.c
-index 9707f3a20..1766fc2e8 100644
+index 43a7892e5..b80cfcf1e 100644
 --- a/common/compliance.c
 +++ b/common/compliance.c
 @@ -85,6 +85,7 @@ static int *
@@ -46,7 +45,7 @@ index 9707f3a20..1766fc2e8 100644
      case CO_RFC4880: ptr = for_rng? &r_rfc4880 : &s_rfc4880; break;
      case CO_RFC2440: ptr = for_rng? &r_rfc2440 : &s_rfc2440; break;
      case CO_PGP7:    ptr = for_rng? &r_pgp7    : &s_pgp7   ; break;
-@@ -739,6 +741,7 @@ gnupg_status_compliance_flag (enum gnupg_compliance_mode compliance)
+@@ -742,6 +744,7 @@ gnupg_status_compliance_flag (enum gnupg_compliance_mode compliance)
      {
      case CO_GNUPG:
        return "8";
@@ -54,7 +53,7 @@ index 9707f3a20..1766fc2e8 100644
      case CO_RFC4880:
      case CO_RFC2440:
      case CO_PGP7:
-@@ -797,7 +800,8 @@ gnupg_compliance_option_string (enum gnupg_compliance_mode compliance)
+@@ -871,7 +874,8 @@ gnupg_compliance_option_string (enum gnupg_compliance_mode compliance)
    switch (compliance)
      {
      case CO_GNUPG:   return "--compliance=gnupg";
@@ -65,7 +64,7 @@ index 9707f3a20..1766fc2e8 100644
      case CO_PGP7:    return "--compliance=pgp7";
      case CO_PGP8:    return "--compliance=pgp8";
 diff --git a/common/compliance.h b/common/compliance.h
-index 2ddf38f83..47d81f0f8 100644
+index 994869fc7..0b3d76ac8 100644
 --- a/common/compliance.h
 +++ b/common/compliance.h
 @@ -38,7 +38,7 @@ void gnupg_initialize_compliance (int gnupg_module_name);
@@ -78,10 +77,10 @@ index 2ddf38f83..47d81f0f8 100644
    };
  
 diff --git a/doc/gpg.texi b/doc/gpg.texi
-index 11b3f398b..4abbb7906 100644
+index acca0c82a..018ec8659 100644
 --- a/doc/gpg.texi
 +++ b/doc/gpg.texi
-@@ -3086,18 +3086,15 @@ gpg.conf file.
+@@ -3150,18 +3150,15 @@ gpg.conf file.
  
  @item --openpgp
  @opindex openpgp
@@ -107,10 +106,10 @@ index 11b3f398b..4abbb7906 100644
  @item --rfc4880bis
  @opindex rfc4880bis
 diff --git a/g10/gpg.c b/g10/gpg.c
-index 0b3f1a39c..86cc1d187 100644
+index d9db8e457..ac638dd9f 100644
 --- a/g10/gpg.c
 +++ b/g10/gpg.c
-@@ -2299,6 +2299,13 @@ set_compliance_option (enum cmd_and_opt_values option)
+@@ -2319,6 +2319,12 @@ set_compliance_option (enum cmd_and_opt_values option)
        break;
  
      case oOpenPGP:
@@ -118,14 +117,13 @@ index 0b3f1a39c..86cc1d187 100644
 +      set_compliance_option (oGnuPG);
 +      opt.compliance = CO_OPENPGP;
 +      opt.flags.dsa2 = 1;
-+      opt.allow_non_selfsigned_uid = 0;
 +      opt.allow_freeform_uid = 1;
 +      break;
      case oRFC4880:
        /* This is effectively the same as RFC2440, but with
           "--enable-dsa2 --no-rfc2440-text --escape-from-lines
 diff --git a/g10/misc.c b/g10/misc.c
-index 5bb220fed..005e115a4 100644
+index 468b1a4a5..f1348ff15 100644
 --- a/g10/misc.c
 +++ b/g10/misc.c
 @@ -1425,12 +1425,16 @@ compliance_failure(void)
@@ -148,10 +146,10 @@ index 5bb220fed..005e115a4 100644
  
      case CO_PGP7:
 diff --git a/g10/options.h b/g10/options.h
-index 6f5017196..77dab49ae 100644
+index 5512ecb11..94ce556f9 100644
 --- a/g10/options.h
 +++ b/g10/options.h
-@@ -398,6 +398,7 @@ EXTERN_UNLESS_MAIN_MODULE int memory_stat_debug_mode;
+@@ -407,6 +407,7 @@ EXTERN_UNLESS_MAIN_MODULE int memory_stat_debug_mode;
  
  /* Compliance test macros.  */
  #define GNUPG   (opt.compliance==CO_GNUPG || opt.compliance==CO_DE_VS)
@@ -160,5 +158,5 @@ index 6f5017196..77dab49ae 100644
  #define RFC4880 (opt.compliance==CO_RFC4880)
  #define PGP7    (opt.compliance==CO_PGP7)
 -- 
-2.47.2
+2.39.5
 
