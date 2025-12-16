@@ -75,9 +75,9 @@ index af11877aa257e46662c42b6ff573ee01c3ad1547..d85124abd7bb0067423835186f61a7f9
              case PKT_ONEPASS_SIG: newpkt = add_onepass_sig (c, pkt); break;
              case PKT_GPG_CONTROL: newpkt = add_gpg_control (c, pkt); break;
 -            default: newpkt = 0; break;
-+            default:
-+	      log_assert(!c->signed_data.used);
-+	      newpkt = 0; break;
++            case PKT_MARKER:      newpkt = 0; break;
++            default: log_assert(!c->signed_data.used);
++              newpkt = 0; break;
  	    }
  	}
        else if (c->encrypt_only)
