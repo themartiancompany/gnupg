@@ -8,8 +8,10 @@ job:on-schedule:
     - apt-get -y install git
     - git clone https://dev.gnupg.org/source/gnupg/
     - cd gnupg
+    - git checkout STABLE-BRANCH-2-2
+    - git checkout STABLE-BRANCH-2-4
     - git remote add freepg https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/freepg/gnupg
-    - git push --all freepg
+    - git push --branches freepg
     - git push --tags freepg
   variables:
     DEBIAN_FRONTEND: noninteractive
