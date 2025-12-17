@@ -51,12 +51,13 @@ fi
 tmpdir=$(mktemp -d)
 rm apply-patchlog.log || true
 
-for branch in ${BRANCHES}; do (
+totalfailed=0
+for branch in ${BRANCHES}; do
 	success=0
 	failed=0
-	echo -e "\nPatching $branch ..."
+	echo -e "\nPatching $branch ..." | tee -a apply-patchlog.log
 	cp -a "${branch}-freepg" $tmpdir/
-	if [[ $prefix ]]; then
+	{ if [[ $prefix ]]; then
 		git branch -D "${prefix}${branch}-freepg" || true
 		if [[ ${ONTO:-} == TAG ]]; then
 			echo -e "\nApplying onto the last tag in origin/${branch} ..."
@@ -89,22 +90,42 @@ for branch in ${BRANCHES}; do (
 			git reset --hard "$(git describe --abbrev=0 "origin/${branch}")" --
 		fi
 		# else we already have the HEAD of the target checked out, so no further action required
-	fi
+	fi } | tee -a apply-patchlog.log
 	for patch in "$tmpdir/${branch}-freepg"/*.patch; do
-		echo -e "\nApplying patchfile $patch ..."
+		echo -e "\nApplying patchfile $patch ..." | tee -a apply-patchlog.log
 		if git apply --verbose --check "$patch" 2>>apply-patchlog.log ; then
-		    git am < "$patch"  && \
-		    echo -e "Successfully applied patchfile $patch"
+		    git am < "$patch" | tee -a apply-patchlog.log && \
+		    echo -e "Successfully applied patchfile $patch" | tee -a apply-patchlog.log && \
 		    let ++success
 		else
-		    echo -e "Failed to apply $patch; skipping"
+		    echo -e "Failed to apply $patch; skipping" | tee -a apply-patchlog.log
 		    let ++failed
 		fi
 		done
-	echo -e "\nFinished patching $branch -- $success succeeded, $failed failed\n"
-	git checkout "$src_branch" --
-) | tee -a apply-patchlog.log; done
+	echo -e "\nFinished patching $branch -- $success succeeded, $failed failed\n" | tee -a apply-patchlog.log
+	git checkout "$src_branch" -- | tee -a apply-patchlog.log
+	(( totalfailed += failed )) || true
+done
 
 rm -rf "$tmpdir"
-echo -e "\nSuccessfully applied patchlogs\n" | tee -a apply-patchlog.log
-exit 0
+if [[ $totalfailed != 0 ]]; then
+	cat << EOF
+
+------------
+$totalfailed failures:
+------------
+
+EOF
+	# https://stackoverflow.com/questions/39018488/bash-how-to-get-multiline-text-between-tags/39018573#39018573
+	awk '/^Applying patchfile /{active=1; buf=""}; active{ buf = buf $0 ORS; if (/^Failed to apply /){print ORS buf ORS "===="; active=0; buf=""}}' apply-patchlog.log
+	exit 1
+else
+	cat <<EOF | tee -a apply-patchlog.log
+
+------------------------------
+Successfully applied patchlogs
+------------------------------
+
+EOF
+	exit 0
+fi
