@@ -65,9 +65,10 @@ diff --git a/g10/keygen.c b/g10/keygen.c
 index fb78df701..8ad87cc5a 100644
 --- a/g10/keygen.c
 +++ b/g10/keygen.c
-@@ -489,7 +489,7 @@ keygen_set_std_prefs (const char *string,int personal)
- 	      strcat(dummy_string,"S7 ");
- 	    strcat(dummy_string,"S2 "); /* 3DES */
+@@ -489,8 +489,8 @@ keygen_set_std_prefs (const char *string,int personal)
+ 	      strcat(dummy_string,"S7 "); /* AES-128 - LibrePGP default. */
+ 	    if ( !openpgp_cipher_test_algo (CIPHER_ALGO_3DES) )
+               strcat(dummy_string,"S2 "); /* 3DES - RFC4880 default. */
  
 -            if (!openpgp_aead_test_algo (AEAD_ALGO_OCB))
 +            if ((opt.compliance == CO_GNUPG) && (!openpgp_aead_test_algo (AEAD_ALGO_OCB)))
