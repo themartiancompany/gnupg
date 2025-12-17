@@ -78,7 +78,7 @@ index 000000000..aa3494065
 +typeset -x CONFIG_SHELL=$(command -v bash)
 +
 +# Stash component versions and script shortlink in variables for easy updating
-+LIBGPG_ERROR_VER=1.51
++LIBGPG_ERROR_VER=1.56
 +LIBGCRYPT_VER=1.10.0
 +LIBKSBA_VER=1.6.7
 +LIBASSUAN_VER=2.5.7
