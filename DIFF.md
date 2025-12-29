@@ -163,3 +163,13 @@ FreePG backports the fixes from 2.4 to 2.2.
 * 0032 gpg: Fix a verification DoS due to a malicious subkey in the keyring
 * 0035 gpg: Fix regression for the recent malicious subkey DoS fix
 * 0036 gpg: Fix another regression due to the T7547 fix
+
+## gpg.fail
+
+### Missing backports
+
+Upstream has not backported all of the pgp.fail fixes in the master branch to the 2.4 branch.
+FreePG backports these.
+
+* 0038 gpg: Fix possible memory corruption in the armor parser.
+* 0039 gpg: Do not use a default when asking for another output fileneme.
