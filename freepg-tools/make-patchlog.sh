@@ -19,6 +19,9 @@
 #
 # BRANCHES	A whitespace-separated list of *upstream* branches to dump from
 # TEMP		If set, use temporary branches instead
+# ONTO		If "HEAD", base on the HEAD of upstream (default)
+# 		If "TAG", base on the latest tag in the remote upstream branch
+# 		If "ORIGIN", base on the HEAD of the remote target branch
 
 # Basic shell built-ins to promote safe operation
 set -eu -o pipefail
@@ -34,10 +37,20 @@ if [[ ${TEMP:-} ]]; then
 fi
 
 for branch in ${BRANCHES}; do (
+	if [[ ${ONTO:-} == TAG ]]; then
+		echo -e "\nBasing on the last tag in origin/${branch} ..."
+		base="$(git describe --abbrev=0 "origin/${branch}")"
+	elif [[ ${ONTO:-} == ORIGIN ]]; then
+		echo -e "\nBasing on the HEAD of origin/${branch}-freepg ..."
+		base="origin/${branch}-freepg"
+	else # default to HEAD
+		echo -e "\nBasing on the HEAD of origin/${branch} ..."
+		base="origin/${branch}"
+	fi
 	rm -rf "temp/${branch}-freepg" || true
 	mkdir -p "temp/${branch}-freepg"
 	cd "temp/${branch}-freepg"
-	git format-patch -k "origin/${branch}..${prefix}${branch}-freepg"
+	git format-patch -k "${base}..${prefix}${branch}-freepg"
 ); done
 
 echo "Successfully populated patchsets"
