@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-# Copyright 2024 FreePG Project
+# Copyright 2024-2026 FreePG Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -38,10 +38,11 @@ src_branch=$(git rev-parse --abbrev-ref HEAD)
 cleanup() { git checkout "$src_branch" ;}
 trap cleanup ERR
 
+: ${ONTO:=""}
 : ${BRANCHES:="STABLE-BRANCH-2-2 STABLE-BRANCH-2-4 master"}
 prefix=
 if [[ ${TEMP:-} ]]; then
-	if [[ ${ONTO:-} == ROOT ]]; then
+	if [[ ${ONTO^^} == ROOT ]]; then
 		echo -e "\nERROR: ONTO=ROOT and TEMP cannot be used together"
 		exit 1
 	fi
@@ -59,10 +60,10 @@ for branch in ${BRANCHES}; do
 	cp -a "${branch}-freepg" $tmpdir/
 	{ if [[ $prefix ]]; then
 		git branch -D "${prefix}${branch}-freepg" || true
-		if [[ ${ONTO:-} == TAG ]]; then
+		if [[ ${ONTO^^} == TAG ]]; then
 			echo -e "\nApplying onto the last tag in origin/${branch} ..."
 			git checkout "$(git describe --abbrev=0 "origin/${branch}")" --
-		elif [[ ${ONTO:-} == ORIGIN ]]; then
+		elif [[ ${ONTO^^} == ORIGIN ]]; then
 			echo -e "\nApplying onto the HEAD of origin/${branch}-freepg ..."
 			git checkout "origin/${branch}-freepg" --
 		else # default to HEAD
@@ -71,21 +72,21 @@ for branch in ${BRANCHES}; do
 		fi
 		echo "Creating temporary branch: ${prefix}${branch}-freepg ..."
 		git checkout -b "${prefix}${branch}-freepg" --
-	elif [[ ${ONTO:-} == HEAD ]]; then
+	elif [[ ${ONTO^^} == HEAD ]]; then
 		git branch -D "${branch}-freepg" || true
 		echo -e "\nApplying onto the HEAD of origin/${branch} ..."
 		git checkout "origin/${branch}" --
 		git checkout -b "${branch}-freepg" --
-	elif [[ ${ONTO:-} == ORIGIN ]]; then
+	elif [[ ${ONTO^^} == ORIGIN ]]; then
 		git branch -D "${branch}-freepg" || true
 		echo -e "\nChecking out from origin ..."
 		git checkout "${branch}-freepg" --
 	else
 		git checkout "${branch}-freepg" --
-		if [[ ${ONTO:-} == ROOT ]]; then
+		if [[ ${ONTO^^} == ROOT ]]; then
 			echo -e "\nResetting to upstream ..."
 			git reset --hard "$(git merge-base "${prefix}${branch}-freepg" "origin/${branch}")" --
-		elif [[ ${ONTO:-} == TAG ]]; then
+		elif [[ ${ONTO^^} == TAG ]]; then
 			echo -e "\nResetting to the last tag in origin/${branch} ..."
 			git reset --hard "$(git describe --abbrev=0 "origin/${branch}")" --
 		fi

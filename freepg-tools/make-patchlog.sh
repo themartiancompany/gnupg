@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-# Copyright 2024 FreePG Project
+# Copyright 2024-2026 FreePG Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -30,6 +30,7 @@ shopt -qs failglob
 # Export environment variable to keep all build processes using bash shell
 typeset -x CONFIG_SHELL=$(command -v bash)
 
+: ${ONTO:=""}
 : ${BRANCHES:="STABLE-BRANCH-2-2 STABLE-BRANCH-2-4 master"}
 prefix=
 if [[ ${TEMP:-} ]]; then
@@ -37,10 +38,10 @@ if [[ ${TEMP:-} ]]; then
 fi
 
 for branch in ${BRANCHES}; do (
-	if [[ ${ONTO:-} == TAG ]]; then
+	if [[ ${ONTO^^} == TAG ]]; then
 		echo -e "\nBasing on the last tag in origin/${branch} ..."
 		base="$(git describe --abbrev=0 "origin/${branch}")"
-	elif [[ ${ONTO:-} == ORIGIN ]]; then
+	elif [[ ${ONTO^^} == ORIGIN ]]; then
 		echo -e "\nBasing on the HEAD of origin/${branch}-freepg ..."
 		base="origin/${branch}-freepg"
 	else # default to HEAD
